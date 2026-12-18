@@ -1,0 +1,31 @@
+{
+  "name": "arch-diagram-skills",
+  "version": "1.0.0",
+  "description": "Modular open-source Agent Skills repository for enterprise cloud architecture diagrams (Azure, AWS, hybrid/multi-cloud) and STRIDE threat-modelling DFDs in Draw.io (.drawio) with verified official icons and deterministic validation.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate:repo": "node skills/arch-diagram/scripts/validate-repo.mjs",
+    "validate:examples": "node skills/arch-diagram/scripts/validate-diagram.mjs examples/azure-hub-spoke-web-app.drawio --mode azure && node skills/arch-diagram/scripts/validate-diagram.mjs examples/aws-serverless-api.drawio --mode aws && node skills/arch-diagram/scripts/validate-diagram.mjs examples/saas-stride-dfd.drawio --mode threat-model",
+    "validate": "npm run validate:repo && npm run validate:examples",
+    "catalog:search": "node skills/arch-diagram/scripts/icon-catalog.mjs search",
+    "sync:icons": "node skills/arch-diagram/scripts/sync-icons.mjs"
+  },
+  "keywords": [
+    "agent-skills",
+    "architecture-diagrams",
+    "drawio",
+    "azure",
+    "aws",
+    "stride",
+    "threat-modeling",
+    "dfd",
+    "claude-code",
+    "cursor",
+    "codex"
+  ]
+}

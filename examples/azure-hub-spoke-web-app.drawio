@@ -1,0 +1,238 @@
+<mxfile host="app.diagrams.net" modified="2026-12-18T00:00:00.000Z" agent="arch-diagram-skill/1.0.0" version="24.7.0" type="device">
+  <diagram id="azure-hub-spoke-web-app" name="Azure Hub-and-Spoke Web App">
+    <mxGraphModel dx="1680" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="layer-bg" value="Background / Boundaries" parent="0"/>
+        <mxCell id="layer-containers" value="Containers" parent="0"/>
+        <mxCell id="layer-nodes" value="Nodes" parent="0"/>
+        <mxCell id="layer-edges" value="Connections" parent="0"/>
+        <mxCell id="layer-threats" value="Threat Badges" parent="0"/>
+        <mxCell id="layer-chrome" value="Title &amp; Legend" parent="0"/>
+
+        <!-- Title Block -->
+        <mxCell id="title-banner" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;pointerEvents=0;" vertex="1" parent="layer-chrome">
+          <mxGeometry x="20" y="20" width="1640" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="title-main" value="Azure Enterprise Hub-and-Spoke Web Application" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=20;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="layer-chrome">
+          <mxGeometry x="40" y="26" width="900" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="title-sub" value="Microsoft CAF Landing Zone  •  Private-Only PaaS Data Tier  •  Entra ID, Defender for Cloud &amp; Sentinel Governance" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontStyle=0;fontColor=#CBD5E1;" vertex="1" parent="layer-chrome">
+          <mxGeometry x="40" y="56" width="1020" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="title-meta" value="v1.0  |  2026-12-18  |  INTERNAL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#334155;fontColor=#E2E8F0;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="layer-chrome">
+          <mxGeometry x="1400" y="38" width="240" height="32" as="geometry"/>
+        </mxCell>
+
+        <!-- External Actor -->
+        <mxCell id="node-users" value="Enterprise &amp; Public&#xa;Users" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;fontColor=#1E293B;verticalLabelPosition=bottom;verticalAlign=top;image=img/lib/azure2/identity/Users.svg;" vertex="1" parent="layer-nodes">
+          <mxGeometry x="40" y="310" width="55" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Outer Azure Tenant Container -->
+        <mxCell id="grp-tenant" value="Microsoft Entra Tenant — Contoso Enterprise (CAF Landing Zone)" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=10;fillColor=#F8FAFC;strokeColor=#0078D4;strokeWidth=2;fontColor=#0F172A;fontStyle=1;fontSize=13;container=1;collapsible=0;recursiveResize=0;pointerEvents=0;" vertex="1" parent="layer-containers">
+          <mxGeometry x="160" y="110" width="1500" height="740" as="geometry"/>
+        </mxCell>
+
+        <!-- Azure Front Door (Global Edge inside Tenant) -->
+        <mxCell id="node-frontdoor" value="Azure Front Door&#xa;(Global WAF)" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;fontColor=#1E293B;verticalLabelPosition=bottom;verticalAlign=top;image=img/lib/azure2/networking/Front_Doors.svg;" vertex="1" parent="grp-tenant">
+          <mxGeometry x="40" y="200" width="60" height="53" as="geometry"/>
+        </mxCell>
+
+        <!-- Hub Connectivity Subscription -->
+        <mxCell id="grp-sub-hub" value="Platform Connectivity Subscription (Hub)" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#F0F6FC;strokeColor=#0078D4;strokeWidth=1.5;dashed=1;dashPattern=8 4;fontColor=#005A9E;fontStyle=1;fontSize=12;container=1;collapsible=0;recursiveResize=0;pointerEvents=0;" vertex="1" parent="grp-tenant">
+          <mxGeometry x="150" y="50" width="300" height="660" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="grp-vnet-hub" value="Hub VNet (10.0.0.0/16)" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#1E40AF;fontStyle=1;fontSize=12;container=1;collapsible=0;recursiveResize=0;pointerEvents=0;" vertex="1" parent="grp-sub-hub">
+          <mxGeometry x="20" y="50" width="260" height="580" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="grp-snet-appgw" value="snet-appgw (10.0.1.0/24) • NSG" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#0EA5E9;strokeWidth=1.2;dashed=1;dashPattern=6 3;fontColor=#0369A1;fontStyle=1;fontSize=11;container=1;collapsible=0;recursiveResize=0;pointerEvents=0;" vertex="1" parent="grp-vnet-hub">
+          <mxGeometry x="20" y="50" width="220" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="node-appgw" value="Application Gateway&#xa;(WAF v2)" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;fontColor=#1E293B;verticalLabelPosition=bottom;verticalAlign=top;image=img/lib/azure2/networking/Application_Gateways.svg;" vertex="1" parent="grp-snet-appgw">
+          <mxGeometry x="80" y="45" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="grp-snet-fw" value="AzureFirewallSubnet (10.0.2.0/26)" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#0EA5E9;strokeWidth=1.2;dashed=1;dashPattern=6 3;fontColor=#0369A1;fontStyle=1;fontSize=11;container=1;collapsible=0;recursiveResize=0;pointerEvents=0;" vertex="1" parent="grp-vnet-hub">
+          <mxGeometry x="20" y="220" width="220" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="node-firewall" value="Azure Firewall&#xa;(Egress / L4-L7)" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;fontColor=#1E293B;verticalLabelPosition=bottom;verticalAlign=top;image=img/lib/azure2/networking/Firewalls.svg;" vertex="1" parent="grp-snet-fw">
+          <mxGeometry x="80" y="50" width="60" height="51" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="grp-snet-bastion" value="AzureBastionSubnet (10.0.3.0/26)" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#0EA5E9;strokeWidth=1.2;dashed=1;dashPattern=6 3;fontColor=#0369A1;fontStyle=1;fontSize=11;container=1;collapsible=0;recursiveResize=0;pointerEvents=0;" vertex="1" parent="grp-vnet-hub">
+          <mxGeometry x="20" y="390" width="220" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="node-bastion" value="Azure Bastion&#xa;(Private Admin)" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;fontColor=#1E293B;verticalLabelPosition=bottom;verticalAlign=top;image=img/lib/azure2/networking/Bastions.svg;" vertex="1" parent="grp-snet-bastion">
+          <mxGeometry x="84" y="45" width="52" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Workload Spoke Subscription -->
+        <mxCell id="grp-sub-spoke" value="Production Workload Subscription (Spoke)" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#F0F6FC;strokeColor=#0078D4;strokeWidth=1.5;dashed=1;dashPattern=8 4;fontColor=#005A9E;fontStyle=1;fontSize=12;container=1;collapsible=0;recursiveResize=0;pointerEvents=0;" vertex="1" parent="grp-tenant">
+          <mxGeometry x="510" y="50" width="710" height="660" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="grp-vnet-spoke" value="Spoke VNet — Prod Web (10.10.0.0/16)" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#1E40AF;fontStyle=1;fontSize=12;container=1;collapsible=0;recursiveResize=0;pointerEvents=0;" vertex="1" parent="grp-sub-spoke">
+          <mxGeometry x="20" y="50" width="430" height="580" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="grp-snet-app" value="snet-app (10.10.1.0/24)&#xa;NSG + UDR -&gt; Hub FW" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#0EA5E9;strokeWidth=1.2;dashed=1;dashPattern=6 3;fontColor=#0369A1;fontStyle=1;fontSize=11;container=1;collapsible=0;recursiveResize=0;pointerEvents=0;" vertex="1" parent="grp-vnet-spoke">
+          <mxGeometry x="20" y="50" width="180" height="500" as="geometry"/>
+        </mxCell>
+        <mxCell id="node-appservice" value="Azure App Service&#xa;(VNet Integrated)" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;fontColor=#1E293B;verticalLabelPosition=bottom;verticalAlign=top;image=img/lib/azure2/app_services/App_Services.svg;" vertex="1" parent="grp-snet-app">
+          <mxGeometry x="60" y="210" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="grp-snet-pe" value="snet-pe (10.10.2.0/24)&#xa;Private Endpoints • NSG" style="rounded=1;absoluteArcSize=1;arcSize=8;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#0EA5E9;strokeWidth=1.2;dashed=1;dashPattern=6 3;fontColor=#0369A1;fontStyle=1;fontSize=11;container=1;collapsible=0;recursiveResize=0;pointerEvents=0;" vertex="1" parent="grp-vnet-spoke">
+          <mxGeometry x="230" y="50" width="180" height="500" as="geometry"/>
+        </mxCell>
+        <mxCell id="node-pe-sql" value="Private Endpoint&#xa;(SQL)" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=11;fontColor=#1E293B;verticalLabelPosition=bottom;verticalAlign=top;image=img/lib/azure2/networking/Private_Endpoint.svg;" vertex="1" parent="grp-snet-pe">
+          <mxGeometry x="60" y="70" width="60" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="node-pe-kv" value="Private Endpoint&#xa;(Key Vault)" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=11;fontColor=#1E293B;verticalLabelPosition=bottom;verticalAlign=top;image=img/lib/azure2/networking/Private_Endpoint.svg;" vertex="1" parent="grp-snet-pe">
+          <mxGeometry x="60" y="215" width="60" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="node-pe-st" value="Private Endpoint&#xa;(Storage)" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=11;fontColor=#1E293B;verticalLabelPosition=bottom;verticalAlign=top;image=img/lib/azure2/networking/Private_Endpoint.svg;" vertex="1" parent="grp-snet-pe">
+          <mxGeometry x="60" y="365" width="60" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- Private PaaS Data Tier -->
+        <mxCell id="grp-paas" value="Private PaaS Data Tier&#xa;(Public Access Disabled)" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=8;fillColor=#F0F9FF;strokeColor=#0284C7;strokeWidth=1.5;fontColor=#0C4A6E;fontStyle=1;fontSize=11;container=1;collapsible=0;recursiveResize=0;pointerEvents=0;" vertex="1" parent="grp-sub-spoke">
+          <mxGeometry x="490" y="50" width="200" height="580" as="geometry"/>
+        </mxCell>
+        <mxCell id="node-sql" value="Azure SQL Database&#xa;(Zone Redundant)" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=11;fontColor=#1E293B;verticalLabelPosition=bottom;verticalAlign=top;image=img/lib/azure2/databases/SQL_Database.svg;" vertex="1" parent="grp-paas">
+          <mxGeometry x="78" y="115" width="45" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="node-kv" value="Azure Key Vault&#xa;(Secrets &amp; TLS Certs)" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=11;fontColor=#1E293B;verticalLabelPosition=bottom;verticalAlign=top;image=img/lib/azure2/security/Key_Vaults.svg;" vertex="1" parent="grp-paas">
+          <mxGeometry x="70" y="260" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="node-storage" value="Storage Account&#xa;(Blob Assets)" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=11;fontColor=#1E293B;verticalLabelPosition=bottom;verticalAlign=top;image=img/lib/azure2/storage/Storage_Accounts.svg;" vertex="1" parent="grp-paas">
+          <mxGeometry x="70" y="415" width="60" height="48" as="geometry"/>
+        </mxCell>
+
+        <!-- Identity, Security & Observability Sidebar -->
+        <mxCell id="grp-governance" value="Identity, Security &amp; SecOps" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.5;fontColor=#5B21B6;fontStyle=1;fontSize=12;container=1;collapsible=0;recursiveResize=0;pointerEvents=0;" vertex="1" parent="grp-tenant">
+          <mxGeometry x="1250" y="50" width="220" height="660" as="geometry"/>
+        </mxCell>
+        <mxCell id="node-entra" value="Microsoft Entra ID&#xa;(SSO &amp; Managed ID)" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=11;fontColor=#1E293B;verticalLabelPosition=bottom;verticalAlign=top;image=img/lib/azure2/identity/Azure_Active_Directory.svg;" vertex="1" parent="grp-governance">
+          <mxGeometry x="80" y="65" width="60" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="node-defender" value="Defender for Cloud&#xa;(CSPM / CWPP)" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=11;fontColor=#1E293B;verticalLabelPosition=bottom;verticalAlign=top;image=img/lib/azure2/security/Azure_Defender.svg;" vertex="1" parent="grp-governance">
+          <mxGeometry x="85" y="205" width="49" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="node-sentinel" value="Microsoft Sentinel&#xa;(SIEM / SOAR)" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=11;fontColor=#1E293B;verticalLabelPosition=bottom;verticalAlign=top;image=img/lib/azure2/security/Azure_Sentinel.svg;" vertex="1" parent="grp-governance">
+          <mxGeometry x="85" y="355" width="49" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="node-law" value="Log Analytics&#xa;Workspace" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=11;fontColor=#1E293B;verticalLabelPosition=bottom;verticalAlign=top;image=img/lib/azure2/management_governance/Log_Analytics_Workspaces.svg;" vertex="1" parent="grp-governance">
+          <mxGeometry x="80" y="505" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Connections (Orthogonal, Labelled, Clean Channels) -->
+        <mxCell id="edge-users-afd" value="HTTPS/443" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0078D4;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="layer-edges" source="node-users" target="node-frontdoor">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-afd-appgw" value="HTTPS/443&#xa;(Origin TLS)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0078D4;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="layer-edges" source="node-frontdoor" target="node-appgw">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-appgw-app" value="VNet Peering&#xa;HTTPS/443" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0078D4;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" edge="1" parent="layer-edges" source="node-appgw" target="node-appservice">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="335"/>
+              <mxPoint x="640" y="488"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-app-fw" value="Egress UDR&#xa;(0.0.0.0/0)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.7;entryX=1;entryY=0.5;" edge="1" parent="layer-edges" source="node-appservice" target="node-firewall">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="512"/>
+              <mxPoint x="620" y="505"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- App Service to Private Endpoints -->
+        <mxCell id="edge-app-pesql" value="TDS/1433 (MI)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284C7;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=10;fontColor=#0C4A6E;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;entryX=0;entryY=0.5;" edge="1" parent="layer-edges" source="node-appservice" target="node-pe-sql">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="485"/>
+              <mxPoint x="900" y="357"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-app-pekv" value="HTTPS (MI)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284C7;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=10;fontColor=#0C4A6E;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="layer-edges" source="node-appservice" target="node-pe-kv">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-app-pest" value="HTTPS (MI)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284C7;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=10;fontColor=#0C4A6E;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" edge="1" parent="layer-edges" source="node-appservice" target="node-pe-st">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="515"/>
+              <mxPoint x="900" y="652"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Private Endpoints to PaaS -->
+        <mxCell id="edge-pesql-sql" value="Private Link" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284C7;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=10;fontColor=#0C4A6E;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="layer-edges" source="node-pe-sql" target="node-sql">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-pekv-kv" value="Private Link" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284C7;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=10;fontColor=#0C4A6E;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="layer-edges" source="node-pe-kv" target="node-kv">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-pest-st" value="Private Link" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284C7;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=10;fontColor=#0C4A6E;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="layer-edges" source="node-pe-st" target="node-storage">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Governance & Telemetry Edges (routed cleanly outside bottom labels & subnet headers) -->
+        <mxCell id="edge-app-entra" value="OIDC / Managed ID" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;fontSize=10;fontColor=#5B21B6;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.1;entryX=0;entryY=0.5;" edge="1" parent="layer-edges" source="node-appservice" target="node-entra">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="476"/>
+              <mxPoint x="900" y="252"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-law-sentinel" value="KQL &amp; Alerts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F766E;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;fontSize=10;fontColor=#115E59;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="layer-edges" source="node-law" target="node-sentinel">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1605" y="695"/>
+              <mxPoint x="1605" y="545"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-defender-sentinel" value="CSPM Alerts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F766E;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;fontSize=10;fontColor=#115E59;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=1;entryY=0.25;" edge="1" parent="layer-edges" source="node-defender" target="node-sentinel">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1605" y="395"/>
+              <mxPoint x="1605" y="530"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-paas-law" value="Diagnostic Logs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.4;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.7;entryX=0;entryY=0.5;" edge="1" parent="layer-edges" source="node-storage" target="node-law">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1395" y="659"/>
+              <mxPoint x="1395" y="695"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Legend & Footer -->
+        <mxCell id="legend-box" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1;pointerEvents=0;" vertex="1" parent="layer-chrome">
+          <mxGeometry x="20" y="870" width="1640" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-title" value="LEGEND" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="layer-chrome">
+          <mxGeometry x="40" y="880" width="70" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-items-1" value="━━ Blue Solid: Primary HTTPS Ingress &amp; VNet Peering    ━━ Sky Blue Solid: Azure Private Link (No Public Internet)    - - - Purple Dashed: Entra ID / Managed Identity Auth    - - - Teal/Slate Dashed: Diagnostic Telemetry &amp; SIEM" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#334155;" vertex="1" parent="layer-chrome">
+          <mxGeometry x="120" y="878" width="1500" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-items-2" value="Containers: Solid Azure Blue = Tenant  |  Dashed Azure Blue = Subscription  |  Royal Blue = VNet  |  Dashed Sky Blue = Subnet + NSG  |  MI = System/User-Assigned Managed Identity  |  Icons: Verified Official Azure2 Library" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#475569;" vertex="1" parent="layer-chrome">
+          <mxGeometry x="120" y="910" width="1500" height="26" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Validate repository structure, frontmatter, schemas, and links
+        run: node skills/arch-diagram/scripts/validate-repo.mjs
+
+      - name: Validate all reference .drawio example diagrams
+        run: |
+          node skills/arch-diagram/scripts/validate-diagram.mjs examples/azure-hub-spoke-web-app.drawio --mode azure --strict
+          node skills/arch-diagram/scripts/validate-diagram.mjs examples/aws-serverless-api.drawio --mode aws --strict
+          node skills/arch-diagram/scripts/validate-diagram.mjs examples/saas-stride-dfd.drawio --mode threat-model --strict
+
+      - name: Run unit tests
+        run: node --test tests/*.test.mjs
